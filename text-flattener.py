@@ -13,7 +13,7 @@ def copy_text(text): # Copy formatted text to clipboard
 def format_text(file): # Stringify all lines, removing the natural \n and inserting a written \n
     text = ""
     for line in file:
-        text += line.replace('\n','') + '\\n'
+        text += line.replace('\n','').replace('\"','\\"') + '\\n' #! strings are immutable in python, dumbass
     copy_text(text)
 
 def manage_file(file_txt): # If a file was inserted in any way
